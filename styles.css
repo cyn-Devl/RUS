@@ -72,3 +72,15 @@ h2{font-size:clamp(34px,6vw,48px);line-height:1.1;margin:12px 0}
 .legal-main a{color:#ff7180;text-decoration:underline;text-underline-offset:3px}
 .notice{border:1px solid #ff4b5f44;background:#ff4b5f0c;border-radius:13px;padding:16px;color:#c7c3ce!important}
 @media(max-width:600px){.topbar{height:66px}.hero{min-height:590px;padding-top:72px}.hero-mascot{width:116px;height:116px}.download-card{align-items:flex-start;flex-direction:column}.download-button{width:100%}.footer{justify-content:center;text-align:center;flex-direction:column}.footer-links{order:2}.footer p{order:3}.legal-main{padding-top:55px}}
+
+.contact{border-top:1px solid var(--line);padding-top:70px;padding-bottom:82px}
+.contact-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.contact-card{display:flex;align-items:center;gap:14px;min-width:0;padding:20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#14141c,#101016);transition:border-color .2s,transform .2s,background .2s}
+.contact-card:hover{border-color:#ff4b5f77;transform:translateY(-3px);background:#17131a}
+.contact-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:#ff4b5f18;color:var(--red);font-size:21px}
+.discord-icon{font-size:25px}
+.contact-copy{display:grid;gap:5px;min-width:0}
+.contact-copy strong{font-size:14px}
+.contact-copy small{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.contact-arrow{margin-left:auto;color:var(--red);font-size:18px}
+@media(max-width:600px){.contact-options{grid-template-columns:1fr}.contact-card{padding:17px}}
