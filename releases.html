@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="What's new in RUS AI 0.0.4.">
+  <title>RUS 0.0.4 — Release notes</title>
+  <link rel="icon" href="https://cdn.phototourl.com/anon/2026-12-06-673a4170-1b5e-47c3-bc13-a7163cd95300.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="RUS home">
+      <img src="https://cdn.phototourl.com/anon/2026-12-06-673a4170-1b5e-47c3-bc13-a7163cd95300.png" alt="" class="brand-icon">
+      <span>RUS<span class="brand-dot">.</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span></button>
+  </header>
+  <nav class="menu-panel" id="siteMenu" aria-hidden="true">
+    <a href="./">Home <span>↗</span></a>
+    <a href="releases.html">Release notes <span>↗</span></a>
+    <a href="terms.html">Terms of Service <span>↗</span></a>
+    <a href="privacy.html">Privacy Policy <span>↗</span></a>
+    <a href="https://github.com/cyn-Devl/RUS" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+  </nav>
+  <button class="menu-backdrop" id="menuBackdrop" aria-label="Close navigation"></button>
+
+  <main class="release-main">
+    <a class="back-link" href="./">← Back to RUS</a>
+    <div class="release-heading">
+      <p class="overline">RELEASE NOTES · DECEMBER 2026</p>
+      <div class="release-title-row"><h1>RUS <span>0.0.4</span></h1><span class="release-tag">AVAILABLE</span></div>
+      <p class="release-intro">The first big step toward making RUS feel like a real, usable AI app. This release brings live responses, a refreshed mobile chat, and a little more personality.</p>
+    </div>
+
+    <section class="release-section">
+      <p class="release-kicker">01 / THE CORE</p>
+      <h2>RUS can talk back.</h2>
+      <ul>
+        <li>Connected RUS Base to its live inference service so the app can generate replies.</li>
+        <li>Improved request handling between the Android app and the response service.</li>
+        <li>Added clearer unavailable-service feedback instead of leaving users guessing.</li>
+        <li>Kept the message visible when a response cannot be generated, so it can be retried.</li>
+      </ul>
+    </section>
+
+    <section class="release-section">
+      <p class="release-kicker">02 / THE APP</p>
+      <h2>A cleaner chat on mobile.</h2>
+      <ul>
+        <li>Reworked the chat layout, spacing, header, and message presentation.</li>
+        <li>Added a more organized welcome screen with suggested prompts.</li>
+        <li>Refined the message composer and loading states for a smoother flow.</li>
+        <li>Adjusted the visual style to give the conversation more room on smaller screens.</li>
+      </ul>
+    </section>
+
+    <section class="release-section">
+      <p class="release-kicker">03 / THE CRAB</p>
+      <h2>RUS has a thinking animation.</h2>
+      <ul>
+        <li>Added the animated crab while RUS is generating a response.</li>
+        <li>The animation fades back to the regular crab icon when the response finishes.</li>
+        <li>Improved animation asset loading and the transition between states.</li>
+      </ul>
+    </section>
+
+    <section class="release-section">
+      <p class="release-kicker">04 / RELIABILITY</p>
+      <h2>More useful feedback.</h2>
+      <ul>
+        <li>Improved connection and error-state handling.</li>
+        <li>Made the app's thinking and response states easier to understand.</li>
+        <li>Continued work on the foundation for future model, account, and conversation features.</li>
+      </ul>
+    </section>
+
+    <aside class="release-note">
+      <strong>Version details</strong>
+      <p>Public release line: <code>0.0.4</code> · Android build target: <code>0.0.4-RT</code></p>
+      <p>RUS Base currently uses a hosted inference service. The RUS app identity and product experience remain RUS; the model infrastructure will continue to evolve.</p>
+    </aside>
+
+    <div class="release-bottom">
+      <a class="primary-button" href="./">Back to the RUS website <span>↗</span></a>
+      <p>More updates will be posted here as they ship.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <a class="footer-brand" href="./">RUS<span class="brand-dot">.</span></a>
+    <div class="footer-links"><a href="releases.html">Releases</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="https://github.com/cyn-Devl/RUS" target="_blank" rel="noopener">GitHub</a></div>
+    <p>© <span id="year"></span> RUS. All rights reserved.</p>
+  </footer>
+</body>
+</html>
