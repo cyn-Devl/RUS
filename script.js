@@ -1,58 +1,35 @@
-/*
- * RUS DOWNLOAD CONFIGURATION
- * Add or edit entries in DOWNLOAD_LINKS below.
- * Each entry creates a download card on the homepage.
- *
- * Example:
- * {
- *   title: "RUS AI 0.0.2",
- *   version: "Version 0.0.2",
- *   platform: "Android",
- *   url: "https://your-direct-download-link.apk",
- *   filename: "RusAi-V0.0.2-release.apk"
- * }
- *
- * Use a direct, trusted download URL. The button opens the URL you provide.
- */
+/* RUS download links */
 const DOWNLOAD_LINKS = [
-  // Add published downloads here. Example entry is documented above.
+  {
+    title: "RUS AI 0.0.4",
+    version: "Version 0.0.4 · Android",
+    platform: "Official GitHub release",
+    url: "https://github.com/cyn-Devl/RUS/releases/tag/Ai-modeldownloads",
+    filename: "Open release assets"
+  }
 ];
 
 const downloadList = document.getElementById("downloadList");
 
 function renderDownloads() {
   if (!downloadList) return;
+  downloadList.replaceChildren();
 
-  const validLinks = DOWNLOAD_LINKS.filter(item =>
-    item && typeof item.title === "string" &&
-    typeof item.url === "string" &&
-    /^https?:\/\//i.test(item.url)
-  );
-
-  if (!validLinks.length) return;
-
-  downloadList.innerHTML = "";
-  validLinks.forEach(item => {
+  DOWNLOAD_LINKS.forEach(item => {
     const card = document.createElement("article");
     card.className = "download-card";
-
     const details = document.createElement("div");
     details.className = "download-details";
-
     const title = document.createElement("strong");
     title.textContent = item.title;
-
     const meta = document.createElement("span");
-    meta.textContent = [item.version, item.platform, item.filename].filter(Boolean).join(" · ");
-
+    meta.textContent = [item.version, item.platform].filter(Boolean).join(" · ");
     const link = document.createElement("a");
     link.className = "download-button";
     link.href = item.url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = "Download ↗";
-    link.setAttribute("aria-label", "Download " + item.title);
-
     details.append(title, meta);
     card.append(details, link);
     downloadList.append(card);
@@ -60,13 +37,15 @@ function renderDownloads() {
 }
 
 renderDownloads();
-document.getElementById("year").textContent = new Date().getFullYear();
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
 
 const menuToggle = document.getElementById("menuToggle");
 const siteMenu = document.getElementById("siteMenu");
 const menuBackdrop = document.getElementById("menuBackdrop");
 
 function setMenu(open) {
+  if (!menuToggle || !siteMenu || !menuBackdrop) return;
   menuToggle.setAttribute("aria-expanded", String(open));
   menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
   siteMenu.setAttribute("aria-hidden", String(!open));
@@ -76,11 +55,11 @@ function setMenu(open) {
   document.body.classList.toggle("menu-open", open);
 }
 
-menuToggle.addEventListener("click", () => {
-  setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
-});
-menuBackdrop.addEventListener("click", () => setMenu(false));
-siteMenu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenu(false)));
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") setMenu(false);
-});
+if (menuToggle && siteMenu && menuBackdrop) {
+  menuToggle.addEventListener("click", () => setMenu(menuToggle.getAttribute("aria-expanded") !== "true"));
+  menuBackdrop.addEventListener("click", () => setMenu(false));
+  siteMenu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") setMenu(false);
+  });
+}
